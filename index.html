@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Speaking Practice</title>
+<script>(function(){var t;try{t=localStorage.getItem('ielts-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<style>
+:root{color-scheme:light;--ease:cubic-bezier(.22,1,.36,1);--bg:#F6F0E4;--card:#FFFDF9;--ch:#EFE6D5;--bd:#DFD3BE;--tx:#181512;--mu:#5C534A;--ac:#C2410C;--ach:#9A3412;--on:#fff;--el:#FFFDF9;--hv:#EFE6D5;--g:#14532D;--gb:#BBF7D0;--gl:#4ADE80;--y:#78350F;--yb:#FDE68A;--yl:#F59E0B;--r:#7F1D1D;--rb:#FECACA;--rl:#F87171}
+[data-theme=dark]{color-scheme:dark;--bg:#121113;--card:#1B191C;--el:#242126;--hv:#242126;--ch:#242126;--bd:#2E2A30;--tx:#EFECE9;--mu:#9E9895;--ac:#C93B3B;--ach:#D94848;--on:#FFF8F8;--g:#4ADE80;--gb:rgba(74,222,128,.12);--gl:rgba(74,222,128,.25);--y:#FBBF24;--yb:rgba(251,191,36,.14);--yl:rgba(251,191,36,.3);--r:#F87171;--rb:rgba(248,113,113,.15);--rl:rgba(248,113,113,.32)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--tx);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(16px,2.5vw,36px);transition:max-width .75s var(--ease)}
+body.ev .wrap{max-width:100%}
+header{border-bottom:1px solid var(--bd)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;min-height:56px;padding-block:6px}
+h1{font-size:18px;margin:0;font-weight:700;letter-spacing:-.01em}
+.ctl,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button,select{font:600 14px/1 inherit;font-family:inherit;color:var(--tx);background:transparent;border:1px solid var(--bd);border-radius:8px;padding:0 14px;min-height:40px;cursor:pointer;transition:background-color .15s,border-color .15s,transform .12s}
+button:hover:not(:disabled){border-color:var(--mu);background:var(--hv)}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:active:not(:disabled){transform:scale(.96)}
+select{color-scheme:light}
+select option{background:#fff;color:#111}
+select option:checked{background:#E5E7EB linear-gradient(#E5E7EB,#E5E7EB);color:#111}
+.cta{background:var(--ac);border-color:var(--ac);color:var(--on)}
+button[aria-pressed=true]:not(:disabled){background:var(--ac);border-color:var(--ac);color:var(--on)}
+.cta:hover:not(:disabled),button[aria-pressed=true]:hover:not(:disabled){background:var(--ach);border-color:var(--ach)}
+.ic{width:40px;padding:0;font-size:18px}
+main{flex:1;width:100%;padding-top:20px;padding-bottom:24px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:16px;position:relative}
+.stat{margin-left:auto;color:var(--mu);font-size:14px}
+textarea{width:100%;min-height:360px;margin-top:12px;padding:20px 24px;resize:vertical;font-family:inherit;font-size:clamp(18px,2.2vw,21px);line-height:1.8;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px}
+textarea::placeholder{color:var(--mu)}
+.note{background:var(--yb);color:var(--y);border:1px solid var(--y);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:14px}
+#pass{white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(18px,2.2vw,21px);line-height:1.8;max-width:84ch}
+.w{display:inline-block;border-radius:4px;padding:1px 2px;transition:opacity .12s,box-shadow .12s,background-color .12s,color .12s}
+.g{color:var(--g);background:var(--gb);box-shadow:inset 0 0 0 1px var(--gl)}
+.y{color:var(--y);background:var(--yb);box-shadow:inset 0 0 0 1px var(--yl)}
+.r{color:var(--r);background:var(--rb);box-shadow:inset 0 0 0 1px var(--rl)}
+.u{color:var(--mu);background:var(--ch);box-shadow:inset 0 0 0 1px var(--bd)}
+.w.y,.w.r,.w.u{cursor:pointer;text-decoration:underline dotted;text-underline-offset:5px}
+.w.y:hover,.w.r:hover,.w.u:hover{box-shadow:inset 0 0 0 2px currentColor}
+.bd{display:inline-block;padding:2px 8px;border-radius:6px;font-size:13px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+#sum{margin-top:16px;padding-top:14px;border-top:1px solid var(--bd)}
+#sum .ks{margin-top:8px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.k{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;min-width:0;padding:14px;background:var(--card);border:1px solid var(--bd);border-radius:12px}
+.k .rng{width:100%;max-width:240px}
+.kl{color:var(--mu);font-size:13px;font-weight:600}
+.k b{font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums}
+.ks{color:var(--mu);font-size:12px}
+.rng{position:relative;height:8px;margin:6px 0 2px;border-radius:4px;background:var(--ch)}
+.ideal{position:absolute;top:0;bottom:0;left:42.86%;width:21.43%;border-radius:4px;background:var(--gb);box-shadow:inset 0 0 0 1px var(--gl)}
+.dot{position:absolute;top:50%;left:0;width:12px;height:12px;border-radius:50%;background:var(--ac);transform:translate(-50%,-50%)}
+.mv{position:absolute;inset:0;opacity:0;pointer-events:none;transition:transform .8s var(--ease),opacity .3s}
+.mv.on{opacity:1}
+.cad{display:flex;align-items:center;gap:12px;flex:1;min-width:220px}
+#rd.rec .top .stat{display:none}
+.cad .rng{flex:1;margin:0}
+#cv{min-width:64px;text-align:right}
+.tags{display:inline-flex;gap:6px;flex-wrap:wrap}
+.vp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px}
+.vp select,.vp button{min-height:36px}
+#vsel{width:min(400px,100%)}
+.sty{flex:1 1 100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#sd{flex:1;min-width:200px;color:var(--mu);font-size:12px}
+#aload{margin-left:auto}
+#aud{flex:1;min-width:200px;max-width:100%;height:36px}
+#mp{display:inline-flex;align-items:center;justify-content:center;width:44px;padding:0}
+#mp.on:disabled{opacity:1}
+.mn{flex:1;min-width:140px;font-size:12px;line-height:1.3;color:var(--mu)}
+.chip{min-height:32px;padding:0 12px;border-radius:16px;font-size:13px;background:var(--ch)}
+.w.flash{outline:3px solid var(--ac);outline-offset:2px;animation:fl 1.6s ease-out forwards}
+@keyframes fl{60%{outline-color:var(--ac)}to{outline-color:transparent}}
+body.focus #kpi,body.focus #vp,body.focus #rv,body.focus #sum,body.focus #tags{display:none}
+body.focus #pass{font-size:clamp(22px,3vw,28px)}
+.b3{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--bd)}
+.b3 i{display:block;height:100%}
+#bg{background:var(--g)}#by{background:var(--y)}#br{background:var(--r)}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.dock{position:sticky;bottom:0;z-index:10;background:var(--bg);border-top:1px solid var(--bd);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px))}
+.dock .wrap{display:flex;align-items:center;gap:16px}
+#go{flex:1;max-width:320px;min-height:52px;font-size:17px;border-radius:12px}
+.meta{display:flex;align-items:center;gap:8px;color:var(--mu);font-size:14px;font-variant-numeric:tabular-nums}
+#tm{color:var(--tx);font-weight:700;font-size:16px}
+#dot,#mp{position:relative}
+#dot{width:10px;height:10px;border-radius:50%;background:var(--mu)}
+#dot.wait{background:var(--y)}
+#dot.live{background:var(--r)}
+#dot.live::after,#mp.on::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--r);animation:ring 1.4s ease-out infinite}
+#mp.on::after{border-color:var(--ac);animation-name:ring2}
+@keyframes ring{from{transform:scale(1);opacity:.7}to{transform:scale(2.6);opacity:0}}
+@keyframes ring2{from{transform:scale(1);opacity:.6}to{transform:scale(1.35);opacity:0}}
+#pop{position:absolute;z-index:20;width:min(330px,calc(100% - 8px));background:var(--el);border:1px solid var(--bd);border-radius:12px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.2);max-height:min(60vh,440px);overflow:auto;overscroll-behavior:contain}
+.pw{display:flex;justify-content:space-between;align-items:center}
+.te{padding:8px 0;border-top:1px solid var(--bd)}
+.te:first-child{border-top:0;padding-top:0}
+.th{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.th b{font-size:18px}
+.th .sq{margin-left:auto}
+.vi{color:var(--tx);font-size:14px}
+#pbody .vi{margin-top:4px;font-size:15px;font-weight:600}
+.te .ks{margin-top:2px}
+em[data-p]{font-style:normal;color:var(--mu)}
+.bd.hw{color:var(--ac);background:var(--ch);box-shadow:inset 0 0 0 1px var(--ac)}
+.bd.kp{color:var(--tx);background:var(--ch);box-shadow:inset 0 0 0 1px var(--mu)}
+.sw{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mu);cursor:pointer;user-select:none}
+.sw input{position:absolute;opacity:0;pointer-events:none}
+.sw i{position:relative;width:34px;height:20px;border-radius:10px;background:var(--ch);box-shadow:inset 0 0 0 1px var(--bd);transition:background-color .15s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--mu);transition:transform .2s var(--ease),background-color .15s}
+.sw input:checked+i{background:var(--ac)}
+.sw input:checked+i::after{transform:translateX(14px);background:var(--on)}
+.sw input:focus-visible+i{outline:2px solid var(--ac);outline-offset:2px}
+body.trv .w[data-h]{background-image:linear-gradient(var(--ac),var(--ac));background-size:100% 2px;background-repeat:no-repeat;background-position:0 100%}
+body.trv .w[data-k]:not([data-h]){background-image:repeating-linear-gradient(90deg,var(--mu) 0 4px,transparent 4px 7px);background-size:100% 2px;background-repeat:no-repeat;background-position:0 100%}
+body.trv .w[data-h],body.trv .w[data-k]{cursor:pointer}
+#sv{margin-top:16px;padding-top:12px;border-top:1px solid var(--bd)}
+body:not(.trv) #sv{display:none}
+#sv h3{margin:0 0 4px;font-size:15px}
+#svl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));column-gap:12px}
+#sv .top{margin-bottom:6px}
+#svl li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px;border-radius:8px;animation:in .3s ease-out backwards;animation-delay:var(--d,0ms)}
+#svl li[data-i]{cursor:pointer}
+#svl li[data-i]:hover{background:var(--ch)}
+#svl .gh{grid-column:1/-1;padding:10px 8px 2px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mu);animation:none}
+#svl b{font-size:16px}
+#svl .vi{flex:1 1 100%;order:3;color:var(--mu)}
+#svl button{margin-left:auto;order:2;min-height:36px}
+#rl .vi{color:var(--tx)}
+#pop .row button{min-height:36px;font-size:13px}
+.i{display:block;width:20px;height:20px;pointer-events:none}
+.sq{width:36px;min-height:36px;padding:0;border-radius:10px;display:inline-flex;align-items:center;justify-content:center}
+.sq .i{width:18px;height:18px}
+.fill{position:absolute;inset:0;border-radius:4px;background:var(--ac);opacity:.6;transform:scaleX(0);transform-origin:left;transition:transform .3s ease-out}
+.chip.x{padding:0 9px;color:var(--mu)}
+.cs{display:inline-flex;gap:2px}
+#rst{flex:none}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#ed,#rd,#rv,#sum,#cad,.cs.in,.k.up{animation:in .32s ease-out backwards}
+#pop:not([hidden]){animation:in .18s ease-out}
+#rl li{animation:in .3s ease-out backwards;animation-delay:var(--d,0ms)}
+.k.up b,.k.up .ks{animation:in .4s ease-out .12s backwards}
+@keyframes inR{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes pop{from{opacity:.35;transform:scale(.9)}to{opacity:1;transform:none}}
+#sum:not([hidden]) .b3{transform-origin:left;animation:grow .8s var(--ease) .1s backwards}
+.w.pop{animation:pop .45s var(--ease) backwards;animation-delay:var(--d,0ms)}
+.stage{display:grid;grid-template-columns:65fr 0fr;column-gap:0;row-gap:16px;align-items:start;margin-bottom:16px;transition:grid-template-columns .75s var(--ease),column-gap .75s var(--ease)}
+.stage>*{min-width:0}
+.stage>.card{margin-bottom:0}
+.stage:not(:has(>#rd:not([hidden]))){display:none}
+#rv{position:sticky;top:12px;overflow:auto;max-height:calc(100vh - 170px);overscroll-behavior:contain}
+body.ev .stage{grid-template-columns:65fr 35fr;column-gap:16px}
+@media(min-width:861px){#rv{animation-name:inR;animation-duration:.6s;animation-delay:.12s;animation-timing-function:var(--ease)}}
+@media(max-width:860px){.stage,body.ev .stage{grid-template-columns:minmax(0,1fr);column-gap:0}#rv{position:relative;top:0;max-height:none}}
+body.focus .stage,body.focus.ev .stage{grid-template-columns:minmax(0,1fr);column-gap:0}
+.dock .md{gap:8px;padding-bottom:10px;flex-wrap:wrap}
+.md button,.md select{min-height:36px}
+.md #mb,.md #mf{padding:0 10px;font-size:13px}
+#pass.pl .w:not(.sn){opacity:.4}
+.w.cur{outline:2px solid var(--ac);outline-offset:1px}
+#rv h2{font-size:17px;margin:0}
+#rl{list-style:none;margin:0;padding:0}
+#rl li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 8px;border-radius:8px;border-top:1px solid var(--bd)}
+#rl li[data-i]{cursor:pointer}
+#rl li[data-i]:hover{background:var(--ch)}
+#rl li:first-child{border-top:0}
+#rl b{font-size:18px;min-width:84px}
+#rl .hd{color:var(--mu);font-size:14px;flex:1 1 100%;order:3;min-width:0}
+#rl button{min-height:36px;margin-left:auto;order:2}
+@media(max-width:560px){.dock .wrap{gap:10px}.meta #mic{display:none}.kpi{grid-template-columns:repeat(2,1fr);gap:8px}.k b{font-size:24px}.mn:not(.pz){display:none}.mn.pz{order:-1;flex-basis:100%}.dock .md{gap:6px}.md #mp{width:40px}.md #mb,.md #mf,.md #mz,.md #mx{padding:0 8px;font-size:12px}.md select{padding:0 4px}h1{font-size:16px}textarea{min-height:280px;padding:16px}.stat{width:100%;margin-left:0}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}.w.flash{outline:0}}
+/* Light theme: one cohesive cream sheet, thin burgundy dividers and accents (dark theme unchanged) */
+[data-theme=light] .sheet{background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--ac);border-radius:16px;padding:clamp(14px,2vw,24px)}
+[data-theme=light] .sheet .card{background:transparent;border:0;border-radius:0;padding:0;margin:0}
+[data-theme=light] .sheet .stage{margin-bottom:0}
+[data-theme=light] .sheet .kpi{gap:0;margin:0 0 16px;padding-bottom:16px;border-bottom:1px solid var(--bd)}
+[data-theme=light] .sheet .k{background:transparent;border:0;border-radius:0;padding:6px 12px}
+[data-theme=light] .sheet .k+.k{border-left:1px solid var(--bd)}
+[data-theme=light] .sheet .k b{color:var(--ac)}
+[data-theme=light] .sheet .vp{margin:0 0 16px;padding-bottom:16px;border-bottom:1px solid var(--bd)}
+[data-theme=light] .sheet #rv{border-left:1px solid var(--bd);padding-left:20px}
+[data-theme=light] .sheet #rv h2,[data-theme=light] .sheet #sv h3{color:var(--ac)}
+@media(max-width:860px){[data-theme=light] .sheet #rv{border-left:0;border-top:1px solid var(--bd);padding:16px 0 0}}
+@media(max-width:560px){[data-theme=light] .sheet .k+.k{border-left:0}[data-theme=light] .sheet .k:nth-child(even){border-left:1px solid var(--bd)}[data-theme=light] .sheet .k:nth-child(n+3){border-top:1px solid var(--bd)}}
+@media(min-width:861px){
+.dock{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 32px;padding:10px clamp(16px,2.5vw,36px) calc(10px + env(safe-area-inset-bottom,0px))}
+.dock .wrap,body.ev .dock .wrap{max-width:none;margin:0;padding:0;transition:none;flex:0 1 auto}
+.dock .md{padding-bottom:0}
+.dock .mn{flex:0 1 220px}
+#go{flex:0 0 auto;min-width:160px;max-width:none}
+}
+@media(max-width:560px){[data-theme=light] .sheet{border-radius:12px;padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Speaking Practice</h1>
+<div class="ctl">
+<button id="foc" aria-pressed="false">Focus</button>
+<select id="acc" aria-label="Accent"><option value="en-US">US English</option><option value="en-GB">UK English</option></select>
+<button id="thm" class="ic" aria-label="Toggle theme"></button>
+</div>
+</div></header>
+
+<main class="wrap">
+<div id="warn" class="note" role="status" hidden></div>
+<div class="sheet">
+<section id="kpi" class="kpi" aria-label="Session metrics">
+<div class="k"><span class="kl">Accuracy</span><b id="k1">—</b><span class="ks" id="k1s">after reading</span></div>
+<div class="k" title="Estimated from read-aloud metrics only; not a full exam score"><span class="kl">Est. IELTS Band</span><b id="k2">—</b><span class="ks" id="k2s">from read-aloud metrics</span></div>
+<div class="k"><span class="kl">Pace (WPM)</span><b id="k3">—</b><div class="rng"><span class="ideal"></span><span class="mv" id="k3d"><span class="dot"></span></span></div><span class="ks" id="k3s">ideal 120–150</span></div>
+<div class="k"><span class="kl">Issue Words</span><b id="k4">—</b><span class="ks" id="k4s">red + yellow</span></div>
+</section>
+
+<section class="card vp" id="vp" aria-label="Voice and reference audio">
+<label class="kl" for="vsel">Voice</label><select id="vsel"></select><button id="vtest">Test</button>
+<button id="aload">Load reference audio</button><input id="afile" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" hidden>
+<audio id="aud" controls hidden preload="metadata"></audio><button id="aclr" hidden>Remove</button>
+<div class="sty"><span class="kl">Style</span><span class="tags" id="sty" role="group" aria-label="Voice style"></span><span id="sd"></span></div>
+</section>
+
+<section class="card" id="ed">
+<div class="row">
+<button id="paste">Paste</button><button id="clear">Clear</button><button id="save">Save as sample</button><span class="tags" id="tags" role="group" aria-label="Sample passages"></span>
+<span class="stat" id="stat">0 words · ~0:00 read</span>
+</div>
+<textarea id="ta" placeholder="Paste or type an English passage to read aloud…" spellcheck="false"></textarea>
+</section>
+
+<div class="stage" id="stage">
+<section class="card" id="rd" hidden>
+<div class="top"><button id="edit">Edit text</button><button id="msh" aria-pressed="false">Shadow Read</button><label class="sw" title="Vietnamese translation, hard words and key phrases"><input type="checkbox" id="tr"><i></i>Translate (VI)</label>
+<div id="cad" class="cad" hidden><span class="kl">Cadence</span><div class="rng"><span class="ideal"></span><span class="fill" id="cd"></span></div><span id="cv" class="kl">0 WPM</span><span id="cs" class="bd y">Pause</span></div>
+<span class="stat">Tap a yellow or red word to practise it</span></div>
+<div id="pass"></div>
+<div id="sum" hidden><div class="b3"><i id="bg"></i><i id="by"></i><i id="br"></i></div><div class="ks" id="cnt"></div>
+<div id="sv"><div class="top"><h3>Smart Vocabulary &amp; Phrases</h3><div id="sf" class="tags"><button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="h" aria-pressed="false">Hard</button><button class="chip" data-f="p" aria-pressed="false">Phrases</button></div></div><ul id="svl"></ul></div></div>
+<div id="pop" role="dialog" aria-label="Word inspector" hidden>
+<div class="pw"><span class="kl">Word inspector</span><button id="px" class="ic" aria-label="Close">×</button></div>
+<div id="pbody"></div>
+<div class="row"><button id="ps">Hear Sentence</button></div>
+</div>
+</section>
+
+<section class="card" id="rv" hidden><div class="top"><h2 id="rh">Words to Practice</h2><div id="rf" class="tags"><button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="r" aria-pressed="false">Red</button><button class="chip" data-f="y" aria-pressed="false">Yellow</button></div></div><ul id="rl"></ul></section>
+</div>
+</div>
+</main>
+
+<div class="dock">
+<div class="wrap md" role="group" aria-label="Model reading">
+<button id="mp" data-spk aria-label="Play full passage" title="Play full passage"></button>
+<span id="mn" class="mn">Full passage — practise pacing, rhythm &amp; fluency</span>
+<button id="mb" aria-label="Previous segment" disabled>Back</button><button id="mz">Pause</button><button id="mx">Stop</button><button id="mf" aria-label="Next segment" disabled>Forward</button>
+<select id="spd" aria-label="Playback speed"><option value=".85">0.85x</option><option value="1" selected>1.0x</option><option value="1.15">1.15x</option></select>
+</div>
+<div class="wrap">
+<button id="go" class="cta">Start Reading</button>
+<button id="rst" disabled>Cancel / Reset</button>
+<div class="meta"><span id="dot"></span><span id="mic">Mic idle</span><span id="tm">0:00</span></div>
+</div></div>
+
+<script>
+(()=>{
+'use strict';
+const $=i=>document.getElementById(i),SR=window.SpeechRecognition||window.webkitSpeechRecognition,TTS='speechSynthesis' in window,
+ta=$('ta'),ed=$('ed'),rd=$('rd'),rv=$('rv'),pass=$('pass'),sum=$('sum'),warn=$('warn'),go=$('go'),dot=$('dot'),mic=$('mic'),tm=$('tm'),acc=$('acc'),vs=$('vsel'),aud=$('aud'),pop=$('pop'),html=document.documentElement,kpi=$('kpi'),SM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',
+WRE=/[A-Za-z0-9]+(?:['’][A-Za-z]+)*/g,
+NUMS='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' '),
+SAMPLES=[
+"I come from Hanoi, the capital of Vietnam. It is a busy city with a long history, and I really love its street food and quiet lakes. What I like most is the friendly atmosphere in the old quarter. However, the traffic can be quite heavy during rush hour, so I usually travel by bus.",
+"Some people believe that university education should be free for everyone. In my opinion, this would benefit society because talented students from poorer families could develop their skills without financial pressure. Nevertheless, governments must also consider the cost, so a fair system of scholarships and low-interest loans may be a more realistic solution.",
+"I would like to talk about a trip to Da Nang that I took last summer with my closest friends. We stayed in a small hotel near the beach and spent most of our time swimming and trying local seafood. What made it memorable was the sunrise we watched together on the last morning. It was peaceful, and I felt truly grateful for those friendships."];
+const SPK='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+CT={im:'i am',ive:'i have',ill:'i will',dont:'do not',doesnt:'does not',didnt:'did not',cant:'can not',wont:'will not',isnt:'is not',arent:'are not',wasnt:'was not',werent:'were not',havent:'have not',hasnt:'has not',its:'it is',thats:'that is',theres:'there is',whats:'what is',youre:'you are',were:'we are',theyre:'they are',weve:'we have',theyve:'they have',youve:'you have',lets:'let us',couldnt:'could not',wouldnt:'would not',shouldnt:'should not',gonna:'going to',wanna:'want to'};
+let words=[],tn=[],sents=[],S=[],R=[],rec=null,recOn=false,lis=false,fatal=false,fin='',sess='',itm='',timer=0,t0=0,raf=0,endT=0,cur=-1,tF=0,tL=0,pl=null,gs=[],cw=null,cs=null,ev=[],flt='all',rvL=[],phr=[],vname='',txt='',aurl='',sayT=0,shadow=false;
+const ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){}};
+const norm=w=>{
+ w=w.toLowerCase().replace(/[’']/g,'');
+ if(/^\d+$/.test(w)&&+w<=20)return NUMS[+w];
+ if(w==='cannot')return'cant';
+ return w.replace(/^(\w{2,})our(s|ed|ing|ite)?$/,'$1or$2').replace(/^(\w{3,})is(e|ed|es|ing|ation)$/,'$1iz$2').replace(/^(\w+[tb])re$/,'$1er')};
+const fmt=s=>(s/60|0)+':'+String(s%60).padStart(2,'0');
+const note=m=>{warn.hidden=!m;warn.textContent=m||''};
+
+/* Theme + accent */
+const setTheme=t=>{html.dataset.theme=t;$('thm').textContent=t==='dark'?'☀':'☾'};
+setTheme(html.dataset.theme);
+$('thm').onclick=()=>{const t=html.dataset.theme==='dark'?'light':'dark';setTheme(t);ls('ielts-theme',t);if(SM()==='smooth')$('thm').animate([{transform:'rotate(-90deg) scale(.6)',opacity:0},{transform:'none',opacity:1}],{duration:260,easing:'ease-out'})};
+acc.value=ls('ielts-acc')||'en-US';if(!acc.value)acc.value='en-US';
+acc.onchange=()=>{ls('ielts-acc',acc.value);fillVoices()};
+
+/* Input */
+const upStat=()=>{const n=(ta.value.match(WRE)||[]).length;$('stat').textContent=n+' words · ~'+fmt(Math.round(n/130*60))+' read';mark(-1);ls('ielts-text',ta.value)};
+ta.oninput=upStat;
+$('paste').onclick=async()=>{try{ta.value=await navigator.clipboard.readText();upStat()}catch(e){note('Clipboard access is blocked. Click the text box and press Ctrl/⌘+V.')}ta.focus()};
+$('clear').onclick=()=>{ta.value='';upStat();ta.focus()};
+const TAGS=['Part 1 Short','Academic Opinion','Part 2 Cue Card'],tg=$('tags');
+let custom=[];try{custom=JSON.parse(ls('ielts-samples')||'[]').filter(c=>c&&c.n&&c.t)}catch(e){}
+const mark=k=>tg.querySelectorAll('.chip[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===String(k)));
+function chip(t,k,fn,cls){
+ const b=document.createElement('button');b.className='chip'+(cls||'');b.textContent=t;b.onclick=fn;
+ if(k!==undefined){b.dataset.k=k;b.setAttribute('aria-pressed','false')}return b}
+function renderTags(nk){
+ const f=document.createDocumentFragment();
+ TAGS.forEach((t,i)=>f.append(chip(t,i,()=>{ta.value=SAMPLES[i];upStat();mark(i)})));
+ custom.forEach((c,i)=>{
+  const k='c'+i,w=document.createElement('span'),x=chip('×',undefined,()=>{custom.splice(i,1);ls('ielts-samples',JSON.stringify(custom));renderTags()},' x');
+  w.className='cs'+(k===nk?' in':'');x.setAttribute('aria-label','Delete sample '+c.n);
+  w.append(chip(c.n,k,()=>{ta.value=c.t;upStat();mark(k)}),x);f.append(w)});
+ tg.replaceChildren(f);if(nk)mark(nk)}
+$('save').onclick=()=>{
+ const t=ta.value.trim();
+ if((t.match(WRE)||[]).length<3){note('Add a longer passage before saving it as a sample.');return}
+ if(SAMPLES.includes(t)||custom.some(c=>c.t===t)){note('This passage is already saved.');return}
+ custom.push({n:t.split(/\s+/).slice(0,3).join(' ')+'…',t});if(custom.length>12)custom.shift();
+ ls('ielts-samples',JSON.stringify(custom));note('');renderTags('c'+(custom.length-1))};
+$('edit').onclick=()=>{closePop();stopPl();rd.hidden=true;hide(sum,0);hideRv();ed.hidden=false;setUI()};
+
+/* Similarity + alignment */
+const cache=new Map();
+const HOM={};
+'their there theyre|to too two|write right|know no|new knew|here hear|by buy bye|see sea|one won|hour our|for four fore|whole hole|would wood|weather whether|where wear|which witch|piece peace|male mail|plain plane|weak week|wait weight|role roll|sun son|tail tale|bare bear|break brake|meet meat|rain reign|steal steel|threw through'.split('|').forEach((g,i)=>g.split(' ').forEach(w=>{HOM[w]=i}));
+const pk=w=>w.replace(/ph/g,'f').replace(/ck/g,'k').replace(/c(?=[eiy])/g,'s').replace(/c/g,'k').replace(/q/g,'k').replace(/x/g,'ks').replace(/^wr/,'r').replace(/^kn/,'n').replace(/gh(?=t)/g,'').replace(/(.)\1+/g,'$1');
+function lev(a,b){
+ const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);
+ for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}
+ return 1-p[n]/Math.max(m,n)}
+/* Similarity: edit distance, forgiving of homophones, spelling variants and dropped/added word endings (rapid speech) */
+function sim(a,b){
+ if(a===b)return 1;
+ const k=a+'|'+b;let v=cache.get(k);if(v!==undefined)return v;
+ v=lev(a,b);
+ if(HOM[a]!==undefined&&HOM[a]===HOM[b])v=1;
+ else{
+  const x=a.length<b.length?a:b,y=x===a?b:a;
+  if(x.length>2&&y.startsWith(x)&&/^(s|es|ed|d|ing|ly|er|est)$/.test(y.slice(x.length)))v=Math.max(v,.9);
+  const p=pk(a),q=pk(b);if(p!==a||q!==b)v=Math.max(v,p===q?.95:.97*lev(p,q))}
+ if(cache.size>20000)cache.clear();cache.set(k,v);return v}
+const pairT=(a,b,s)=>CT[s]===a+' '+b?1:sim(a+b,s),pairS=(t,a,b)=>CT[t]===a+' '+b?1:sim(t,a+b);
+function align(T,Sp,live){
+ const n=T.length,m=Sp.length,W=m+1,dp=new Float32Array((n+1)*W),tb=new Uint8Array((n+1)*W);
+ for(let i=1;i<=n;i++){dp[i*W]=-.6*i;tb[i*W]=1}
+ for(let j=1;j<=m;j++){dp[j]=-.6*j;tb[j]=2}
+ for(let i=1;i<=n;i++)for(let j=1;j<=m;j++){
+  let b=dp[(i-1)*W+j-1]+2*sim(T[i-1],Sp[j-1])-1,t=0;
+  const u=dp[(i-1)*W+j]-(T[i-1].length<4?.4:.6),l=dp[i*W+j-1]-(Sp[j-1].length<3?.4:.6);
+  if(u>b){b=u;t=1}if(l>b){b=l;t=2}
+  if(i>1&&T[i-2][0]===Sp[j-1][0]){const v=dp[(i-2)*W+j-1]+2*pairT(T[i-2],T[i-1],Sp[j-1])-1.05;if(v>b){b=v;t=3}}
+  if(j>1&&Sp[j-2][0]===T[i-1][0]){const v=dp[(i-1)*W+j-2]+2*pairS(T[i-1],Sp[j-2],Sp[j-1])-1.05;if(v>b){b=v;t=4}}
+  dp[i*W+j]=b;tb[i*W+j]=t}
+ let i=n;
+ if(live){let b=-1e9;for(let k=0;k<=n;k++)if(dp[k*W+m]>b){b=dp[k*W+m];i=k}}
+ const end=i,res=new Array(n).fill(null);let j=m;
+ while(i>0||j>0){
+  const t=i&&j?tb[i*W+j]:i?1:2;
+  if(t===0){res[i-1]={j:j-1,s:sim(T[i-1],Sp[j-1])};i--;j--}
+  else if(t===1){res[i-1]={j:-1,s:0};i--}
+  else if(t===3){res[i-1]=res[i-2]={j:j-1,s:pairT(T[i-2],T[i-1],Sp[j-1])};i-=2;j--}
+  else if(t===4){res[i-1]={j:j-2,j2:j-1,s:pairS(T[i-1],Sp[j-2],Sp[j-1])};i--;j-=2}
+  else j--}
+ return{res,end}}
+
+/* Passage rendering */
+function build(){
+ const text=txt=ta.value,f=document.createDocumentFragment();
+ let last=0,m,si=0;words=[];sents=[];
+ const sr=/[^.!?]+[.!?]*/g;while((m=sr.exec(text)))sents.push([m.index+m[0].length,m[0],m.index]);
+ WRE.lastIndex=0;
+ while((m=WRE.exec(text))){
+  if(m.index>last)f.append(text.slice(last,m.index));
+  while(sents[si]&&m.index>=sents[si][0])si++;
+  const el=document.createElement('span');el.className='w';el.textContent=m[0];el.dataset.i=words.length;
+  f.append(el);words.push({raw:m[0],el,sent:si,off:m.index,st:'',rec:'',cap:/^[A-Z]/.test(m[0])&&m.index>0&&!/[.!?\n]/.test(text.slice(last,m.index))});last=WRE.lastIndex}
+ if(last<text.length)f.append(text.slice(last));
+ tn=words.map(w=>norm(w.raw));detect();
+ pass.replaceChildren(f);if(document.body.classList.contains('trv'))prefetch()}
+let NF=0,lT=0,lS=0;
+/* Shared painter. Phase 1 (live): paints only the small window around the reading position; interim guesses never show red.
+   Phase 2 (final): paints the whole passage and separates Heard differently / Skipped / Unreached. */
+function paint(res,live,off,so){
+ off=off||0;so=so||0;
+ let L=-1;res.forEach((r,i)=>{if(r&&r.j>=0)L=i});
+ const N=live?res.length:words.length;
+ for(let i=0;i<N;i++){
+  const w=words[off+i],r=res[i];let st='',rc='';
+  if(r){
+   if(r.j<0){if(!live)st=i>L?'u':'r'}
+   else{
+    const q=r.j2===undefined?r.j:r.j2,ok=r.s>=.55;
+    if(!(live&&so+q>=NF&&!ok)){st=r.s>=.85?'g':ok?'y':'r';rc=r.j2===undefined?R[so+r.j]:R[so+r.j]+' '+R[so+r.j2]}}}
+  w.rec=rc;
+  if(w.st!==st){w.st=st;w.el.className=st?'w '+st:'w'}}}
+let FT=[],FN=[];
+function tokens(){const a=sess.match(WRE)||[],b=itm.match(WRE)||[];R=FT.concat(a,b);S=FN.concat(a.map(norm),b.map(norm));NF=FT.length+a.length}
+function live(){
+ tokens();
+ const sp=S.slice(lS),m=sp.length,base=lT;
+ if(!m)return base;
+ const a=align(tn.slice(lT,Math.min(tn.length,lT+m+14)),sp,true);
+ paint(a.res,true,lT,lS);
+ const nf=NF-lS;
+ if(nf>14){
+  /* slide the window: commit only final, well-matched pairs that are 6+ tokens behind; the last committed pair stays in view as overlap */
+  let t=-1;
+  a.res.forEach((r,i)=>{if(r&&r.j>=0&&r.s>=.7&&(r.j2===undefined?r.j:r.j2)<nf-6)t=i});
+  while(t>0&&a.res[t-1]&&a.res[t-1]===a.res[t])t--;
+  if(t>=1){lS+=a.res[t].j;lT+=t}}
+ return base+a.end}
+function update(){tokens();const a=align(tn,S,false);paint(a.res,false);return a.end}
+const pos=w=>Math.max(0,Math.min(100,(w-60)/1.4))+'%';
+/* Transitions: opacity/transform only; WAAPI skipped when reduced motion is on */
+const anim=new WeakMap();let twT=0;
+function show(el){const a=anim.get(el);if(a){a.cancel();anim.delete(el)}el.hidden=false}
+function hide(el,x,done){
+ const o=anim.get(el);if(o){o.cancel();anim.delete(el)}
+ if(el.hidden||!el.getClientRects().length||SM()!=='smooth'){el.hidden=true;if(done)done();return}
+ const a=el.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translate('+x+'px,'+(x?0:8)+'px)'}],{duration:240,easing:'ease-in',fill:'forwards'});
+ anim.set(el,a);
+ a.onfinish=()=>{if(anim.get(el)===a){el.hidden=true;a.cancel();anim.delete(el);if(done)done()}}}
+const hideRv=()=>hide(rv,24,()=>document.body.classList.remove('ev'));
+function tween(el,from,to,dec,suf){
+ if(SM()!=='smooth'){el.textContent=to.toFixed(dec)+suf;return}
+ const id=twT,t0=performance.now();
+ (function f(t){const k=Math.min(1,(t-t0)/700);el.textContent=(from+(to-from)*(1-Math.pow(1-k,3))).toFixed(dec)+suf;if(k<1&&id===twT)requestAnimationFrame(f)})(t0)}
+function kpiReset(){
+ ['k1','k2','k3','k4'].forEach(k=>{$(k).textContent='—'});
+ ['after reading','from read-aloud metrics','ideal 120–150','red + yellow'].forEach((t,i)=>{$('k'+(i+1)+'s').textContent=t});
+ twT++;$('k3d').classList.remove('on');$('k3d').style.transform='';hide(sum,0);
+ if(SM()==='smooth')[...kpi.children].forEach(k=>k.animate([{opacity:.35},{opacity:1}],{duration:260}))}
+function summary(){
+ const c={g:0,y:0,r:0,u:0},n=words.length;let miss=0;
+ words.forEach(w=>{c[w.st||'r']++;if(!w.rec)miss++});
+ /* Est. band (deterministic, 4.0-8.5 in 0.5 steps): 50% accuracy on the words actually read + 25% coverage + 25% pace fit
+    (120-150 WPM ideal, gentle fall-off). "Close" words earn 0.85 because recognition noise and accents often land there.
+    Tier caps bind only when accuracy, coverage or pace is genuinely low, so normal read-aloud sessions are not over-penalised. */
+ const att=n-miss,a=att?(c.g+.85*c.y)/att:0,cv=att/n,mins=(tL-tF+600)/6e4,ok=att>=4&&mins>=.05,v=ok?Math.round(att/mins):0,
+ q=Math.max(0,1-(v<120?120-v:v>150?v-150:0)/90),cap=(x,t)=>t.find(r=>x>=r[0])[1],
+ band=Math.max(4,Math.min(4+4.5*(.5*a+.25*cv+.25*q),cap(a,[[.95,8.5],[.9,8],[.82,7.5],[.72,7],[.6,6],[.5,5.5],[0,4.5]]),cap(cv,[[.95,8.5],[.9,8],[.8,7.5],[.65,6.5],[.5,6],[0,5]]),cap(q,[[.9,8.5],[.75,8],[.55,7.5],[.35,7],[0,6]])));
+ tween($('k1'),0,Math.round(a*100),0,'%');$('k1s').textContent=c.g+' of '+att+' read words accurate';
+ if(ok)tween($('k2'),4,Math.round(band*2)/2,1,'');else $('k2').textContent='—';
+ $('k2s').textContent=ok?'Acc '+Math.round(a*100)+'% · '+v+' WPM · Cov '+Math.round(cv*100)+'%':'Read longer to measure';
+ if(ok)tween($('k3'),0,v,0,'');else $('k3').textContent='—';
+ $('k3d').classList.toggle('on',ok);if(ok)$('k3d').style.transform='translateX('+pos(v)+')';
+ $('k3s').textContent=ok?(v<120?'Slow · ':v>150?'Fast · ':'On target · ')+'ideal 120–150':'Read longer to measure';
+ tween($('k4'),0,c.y+c.r,0,'');$('k4s').textContent=c.r+' red · '+c.y+' yellow'+(c.u?' · '+c.u+' unreached':'');
+ ['g','y','r'].forEach(k=>{$('b'+k).style.width=c[k]/n*100+'%'});
+ $('cnt').textContent=c.g+' accurate · '+c.y+' close · '+c.r+' skipped / heard differently'+(c.u?' · '+c.u+' unreached':'');
+ const ks=[...kpi.children];ks.forEach(k=>k.classList.remove('up'));void kpi.offsetWidth;ks.forEach((k,i)=>{k.style.animationDelay=i*60+'ms';k.classList.add('up')});
+ review();show(sum);kpi.scrollIntoView({block:'nearest',behavior:SM()})}
+function cadence(n){
+ while(ev.length>1&&n-ev[0][0]>8000)ev.shift();
+ const a=ev[0],b=ev[ev.length-1],w=Math.max(0,(b[1]-a[1])/(((n-a[0])||1)/6e4)),sp=tL&&n-tL<1500,s=$('cs');
+ $('cv').textContent=Math.round(w)+' WPM';$('cd').style.transform='scaleX('+Math.max(0,Math.min(1,(w-60)/140))+')';
+ s.textContent=sp?'Speaking':'Pause';s.className='bd '+(sp?'g':'y')}
+
+/* Recording */
+function setUI(){
+ go.textContent=recOn?'Stop':rd.hidden?'Start Reading':'Read Again';
+ $('cad').hidden=!recOn;rd.classList.toggle('rec',recOn);
+ go.disabled=!SR||(!!rec&&!recOn);
+ acc.disabled=vs.disabled=$('edit').disabled=!!rec;$('vtest').disabled=!TTS||!!rec;$('rst').disabled=!(rec||pl||!rd.hidden);
+ dot.className=recOn?(lis?'live':'wait'):'';
+ mic.textContent=recOn?(lis?'Listening…':'Waiting for mic…'):rec?'Finishing…':'Mic idle';setPl()}
+const commit=()=>{AC.clear();const t=(sess+' '+itm).match(WRE)||[];FT=FT.concat(t);FN=FN.concat(t.map(norm));fin+=' '+sess+' '+itm;sess=itm=''};
+const AC=new Map();let lastLive=0;
+/* Among the engine's alternatives choose the one closest to the words about to be read (homophones, slight slips) */
+function pickAlt(x,k){
+ const key=k+'|'+x[0].transcript;
+ if(x.isFinal&&AC.has(key))return AC.get(key);
+ let best=x[0].transcript,bs=-1;
+ for(let a=0;a<x.length;a++){
+  const t=(x[a].transcript.match(WRE)||[]).map(norm);if(!t.length)continue;
+  let s=0;
+  t.forEach(w=>{let m=0;for(let i=Math.max(0,lT-4),e=Math.min(tn.length,lT+60);i<e&&m<1;i++){const v=sim(w,tn[i]);if(v>m)m=v}s+=m});
+  s=s/t.length+(a?0:.02);
+  if(s>bs){bs=s;best=x[a].transcript}}
+ if(x.isFinal)AC.set(key,best);
+ return best}
+function runLive(){
+ lastLive=performance.now();
+ const e=live(),w=words[e-1];ev.push([lastLive,R.length]);
+ if(w)keep(w.el,1)}
+function sched(){
+ if(raf)return;
+ if(performance.now()-lastLive>50)runLive();
+ else raf=requestAnimationFrame(()=>{raf=0;runLive()})}
+/* One persistent SpeechRecognition instance + one-time microphone permission flow */
+let SRI=null,srBusy=false,pending=false,micStream=null,micState='unknown',lastBegin=0,qr=0;
+const secure=window.isSecureContext&&location.protocol!=='file:';
+if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'microphone'}).then(p=>{micState=p.state;p.onchange=()=>{micState=p.state;if(micState==='denied')dropMic()}}).catch(()=>{});
+function dropMic(){if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null}}
+function muteMic(on){if(micStream)micStream.getAudioTracks().forEach(t=>{t.enabled=on})}
+/* getUserMedia only when needed: skipped if the browser already remembers the permission (HTTPS) or a live stream is cached.
+   On file:// (nothing is remembered) the single stream stays cached for the page lifetime and is muted between sessions. */
+async function ensureMic(){
+ if(micState==='denied')throw{name:'NotAllowedError'};
+ if(micStream&&micStream.active){muteMic(true);return}
+ if(micState==='granted'&&secure)return;
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return;
+ micStream=await navigator.mediaDevices.getUserMedia({audio:true});micState='granted';
+ if(secure)dropMic()}
+function begin(){try{SRI.start();srBusy=true;lastBegin=performance.now()}catch(e){srBusy=false}}
+function getSR(){
+ if(SRI)return SRI;
+ const r=SRI=new SR();
+ r.onstart=()=>{if(rec){lis=true;setUI()}};
+ r.onresult=e=>{
+  if(!rec)return;
+  let f='',i='';for(let k=0;k<e.results.length;k++){const x=e.results[k],t=x.length>1?pickAlt(x,k):x[0].transcript;if(x.isFinal)f+=t+' ';else i+=t+' '}
+  sess=f;itm=i;const n=performance.now();if(!tF)tF=n;tL=n;sched()};
+ r.onerror=e=>{
+  if(!rec)return;
+  const c=e.error;if(c==='no-speech'||c==='aborted')return;
+  fatal=true;recOn=false;
+  note(c==='not-allowed'||c==='service-not-allowed'?'Microphone permission was denied. Allow mic access for this site in your browser settings, then try again.':c==='audio-capture'?'No microphone was found. Connect one and try again.':c==='network'?'The speech service could not be reached. Check your internet connection.':'Speech recognition error: '+c)};
+ r.onend=()=>{
+  srBusy=false;
+  if(pending){pending=false;begin();return}
+  if(!rec)return;
+  commit();
+  if(recOn&&!fatal){
+   if(performance.now()-lastBegin<1200){if(++qr>=3){fatal=true;recOn=false;note('Speech recognition keeps stopping. Check the microphone or browser permissions, then try again.');finish();return}}else qr=0;
+   begin();if(srBusy)return}
+  finish()};
+ return r}
+async function start(){
+ if(!SR||rec)return;
+ if(!(ta.value.match(WRE)||[]).length){note('Add or paste an English passage first.');ta.focus();return}
+ note('');stopPl();aud.pause();if(TTS)halt();
+ build();fin=sess=itm='';FT=[];FN=[];AC.clear();lT=lS=0;tF=tL=0;ev=[[performance.now(),0]];kpiReset();hideRv();ed.hidden=true;rd.hidden=false;closePop();
+ rec=getSR();rec.lang=acc.value==='en-GB'?'en-GB':'en-US';rec.continuous=rec.interimResults=true;rec.maxAlternatives=3;
+ fatal=false;lis=false;recOn=true;qr=0;t0=performance.now();tm.textContent='0:00';
+ timer=setInterval(()=>{const n=performance.now();tm.textContent=fmt((n-t0)/1e3|0);cadence(n)},250);
+ setUI();
+ try{await ensureMic()}catch(e){
+  if(!rec)return;
+  const nf=e&&e.name==='NotFoundError';
+  if(nf||(e&&e.name==='NotAllowedError')){
+   fatal=true;recOn=false;
+   note(nf?'No microphone was found. Connect one and try again.':'Microphone permission was denied. Allow mic access for this site in your browser settings, then try again.');
+   finish();return}}
+ if(!rec||!recOn)return;
+ if(srBusy)pending=true;
+ else{begin();if(!srBusy){fatal=true;recOn=false;finish();note('Could not start speech recognition. Please try again.')}}
+ setUI()}
+function stop(){
+ if(!recOn)return;recOn=false;clearInterval(timer);
+ try{rec.stop()}catch(e){}
+ endT=setTimeout(finish,1500);setUI()}
+function kill(){
+ clearTimeout(endT);clearInterval(timer);cancelAnimationFrame(raf);raf=0;
+ if(rec){rec=null;try{SRI.abort()}catch(e){}}
+ muteMic(false);recOn=lis=false}
+function finish(){
+ if(!rec)return;
+ kill();commit();
+ if(!(fin.match(WRE)||[]).length){paint([]);if(!fatal)note('No speech was captured. Check your microphone and try again.')}
+ else{update();summary();words.forEach((w,i)=>{if(w.st){w.el.style.setProperty('--d',Math.min(i*12,900)+'ms');w.el.classList.add('pop')}})}
+ setUI()}
+go.onclick=()=>recOn?stop():start();
+function reset(){
+ kill();stopPl();aud.pause();if(TTS)halt();
+ fin=sess=itm='';FT=[];FN=[];AC.clear();lT=lS=0;tF=tL=0;ev=[];tm.textContent='0:00';closePop();clr();kpiReset();hideRv();note('');paint([]);setUI()}
+$('rst').onclick=reset;
+
+/* Word inspector */
+function closePop(){pop.hidden=true;cur=-1;hov=false;clearTimeout(hovT)}
+function openPop(i){
+ const w=words[i],tr=document.body.classList.contains('trv'),bad=['y','r','u'].includes(w.st),es=[],b=[];
+ if(bad)b.push([w.st==='y'?'Close':w.rec?'Mispronounced':w.st==='u'?'Not reached':'Skipped',w.st]);
+ if(tr&&w.h)b.push(['Hard Word','hw']);
+ if(b.length)es.push({t:w.raw,b,w:1,heard:bad});
+ if(tr&&w.k!==undefined){const p=phr[w.k];es.push({t:p.text,b:[['Key Phrase','kp']],k:p.key})}
+ if(!es.length)return;
+ cur=i;
+ pbody.innerHTML=es.map(e=>'<div class="te"><div class="th"><b>'+e.t+'</b>'+e.b.map(x=>'<span class="bd '+x[1]+'">'+x[0]+'</span>').join('')+'<button class="sq" data-t="'+e.t+'" aria-label="Listen" title="Listen">'+SPK+'</button></div>'
+  +(tr?'<div class="vi"><span data-v="'+e.t+'"'+(e.k?' data-k="'+e.k+'"':'')+'>Translating…</span></div>'+(e.w?'<div class="ks"><span data-p="'+e.t+'"></span></div>':''):'')
+  +(e.heard?'<div class="ks">'+(w.rec?'You said: “'+w.rec+'”':w.st==='u'?'Not reached yet':'Skipped')+'</div>':'')+'</div>').join('');
+ if(tr)fillTr(pbody);
+ pop.hidden=false;
+ const a=w.el.getBoundingClientRect(),c=rd.getBoundingClientRect(),h=pop.offsetHeight;
+ pop.style.left=Math.max(0,Math.min(a.left-c.left,c.width-pop.offsetWidth))+'px';
+ pop.style.top=(a.bottom+h+16>innerHeight&&a.top>h+16?a.top-c.top-h-8:a.bottom-c.top+8)+'px'}
+/* Voice style presets: ranking preference + prosody (rate x speed selector, pitch, pause scale) */
+const STY={
+ narration:{n:'Narration',d:'Expressive voices that bring audiobooks and podcasts to life.',rate:.9,pitch:.94,pause:1.3,pref:/guy|ryan|christopher|sonia|daniel/i,test:"The old lighthouse stood alone on the cliff, and every evening, as the sun went down, its light swept slowly across the sea."},
+ social:{n:'Social Media',d:'Trendy, attention-grabbing voices for short-form content.',rate:1.1,pitch:1.12,pause:.6,pref:/aria|jenny|maisie|samantha/i,test:"Okay, you need to see this! Three quick tips to boost your English speaking, starting right now."},
+ conversational:{n:'Conversational',d:'Natural voices perfect for informal scenarios.',rate:1,pitch:1.04,pause:.8,pref:/eric|libby|jenny|aria/i,test:"Hey, so I was thinking we could grab a coffee later, if you're free, and catch up properly."},
+ educational:{n:'Educational',d:'Clear, authoritative voices for tutorials and e-learning.',rate:.94,pitch:.98,pause:1,pref:/christopher|sonia|ryan|libby|daniel/i,test:"Good morning, everyone. In today's talk, you will hear about a new community library, and how it supports local students."}};
+let sty=STY[ls('ielts-style')]?ls('ielts-style'):'educational';
+/* Voice ranking: Windows Natural / neural broadcast voices first; legacy robotic desktop voices last */
+const sc=v=>{
+ const n=v.name,nat=/natural|neural|online/i.test(n);
+ return (STY[sty].pref.test(n)?4:0)+(/natural|neural/i.test(n)?6:0)+(/online/i.test(n)?3:0)+(/sonia|ryan|libby|maisie|aria|guy|jenny|christopher|eric/i.test(n)?3:0)+(/google/i.test(n)?1.5:0)+(/samantha|daniel/i.test(n)?1:0)
+ -(!nat&&/desktop|espeak|compact|\b(david|zira|mark|hazel|george|susan|james|catherine|richard|linda|fred|albert|ralph|junior|zarvox|trinoids|whisper|bells|bubbles|cellos|organ|boing|bahh|deranged|hysterical)\b/i.test(n)?4:0)};
+const cands=L=>{
+ const A=speechSynthesis.getVoices(),n=v=>v.lang.replace('_','-');
+ let c=A.filter(v=>n(v)===L);if(!c.length)c=A.filter(v=>n(v).startsWith('en'));
+ return c.sort((a,b)=>sc(b)-sc(a))};
+const pick=L=>{const c=cands(L);return c.find(v=>v.name===vname)||c[0]||null};
+function fillVoices(){
+ if(!TTS)return;
+ const f=document.createDocumentFragment(),c=cands(acc.value);
+ [['','Auto (best available)'],...c.map(v=>[v.name,(sc(v)>=6?'★ ':'')+v.name.replace(/^Microsoft\s+/,'')])].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;f.append(o)});
+ vs.replaceChildren(f);vs.value=c.some(v=>v.name===vname)?vname:''}
+vs.onchange=()=>{vname=vs.value;ls('ielts-voice',vname)};
+function setSty(k){
+ sty=k;ls('ielts-style',k);
+ [...$('sty').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));
+ $('sd').textContent=STY[k].d;fillVoices()}
+function buildSty(){
+ const f=document.createDocumentFragment();
+ Object.keys(STY).forEach(k=>{const b=chip(STY[k].n,undefined,()=>setSty(k));b.dataset.s=k;b.title=STY[k].d;f.append(b)});
+ $('sty').append(f);setSty(sty)}
+$('vtest').onclick=()=>say(STY[sty].test,BASE()*$('spd').value);
+const halt=()=>{clearTimeout(sayT);if(pl)clearTimeout(pl.tm);speechSynthesis.cancel()};
+function mk(t,r){
+ const u=new SpeechSynthesisUtterance(t),v=pick(acc.value);
+ u.rate=r;u.pitch=STY[sty].pitch;if(v){u.voice=v;u.lang=v.lang}else u.lang=acc.value;return u}
+function say(t,r){
+ if(!TTS){note('Text-to-speech is not supported in this browser.');return}
+ stopPl();halt();aud.pause();
+ sayT=setTimeout(()=>speechSynthesis.speak(mk(t,r)),60)}
+
+/* Optional local reference audio (.mp3 / .wav) */
+function clrAud(){
+ aud.pause();aud.removeAttribute('src');aud.load();if(aurl)URL.revokeObjectURL(aurl);aurl='';
+ aud.hidden=$('aclr').hidden=true;$('aload').textContent='Load reference audio';setPl()}
+$('aload').onclick=()=>$('afile').click();
+$('afile').onchange=e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ if(!/\.(mp3|wav)$/i.test(f.name)&&!/audio\/(mpeg|wav|x-wav|wave)/.test(f.type)){note('Please choose a .mp3 or .wav file.');return}
+ clrAud();aurl=URL.createObjectURL(f);aud.src=aurl;aud.hidden=$('aclr').hidden=false;$('aload').textContent='Change audio';note('');setPl()};
+$('aclr').onclick=clrAud;
+aud.onerror=()=>{if(aurl)note('Could not load the reference audio.')};
+aud.onplay=()=>{aud.playbackRate=+$('spd').value;stopPl();if(TTS)halt()};
+
+/* ===== Smart Vietnamese translation: built-in dictionary + localStorage cache, then free public endpoints (no API keys) ===== */
+const DICT={
+ accommodation:'chỗ ở',achieve:'đạt được',advantage:'lợi thế',affect:'ảnh hưởng đến',affordable:'giá phải chăng',approach:'cách tiếp cận',appropriate:'phù hợp',aspect:'khía cạnh',assume:'cho rằng',atmosphere:'bầu không khí',attitude:'thái độ',authority:'chính quyền',available:'có sẵn',awareness:'nhận thức',behavior:'hành vi',behaviour:'hành vi',beneficial:'có lợi',benefit:'lợi ích',campaign:'chiến dịch',capable:'có khả năng',challenge:'thử thách',communicate:'giao tiếp',community:'cộng đồng',competition:'sự cạnh tranh',complex:'phức tạp',concept:'khái niệm',confident:'tự tin',congestion:'tắc nghẽn',consequence:'hậu quả',consider:'cân nhắc',considerable:'đáng kể',context:'bối cảnh',contribute:'đóng góp',contribution:'sự đóng góp',controversial:'gây tranh cãi',convenient:'tiện lợi',creative:'sáng tạo',crucial:'cực kỳ quan trọng',culture:'văn hóa',curriculum:'chương trình học',decline:'suy giảm',define:'định nghĩa',demonstrate:'chứng minh',determine:'xác định',development:'sự phát triển',disadvantage:'bất lợi',distribute:'phân phối',diverse:'đa dạng',drawback:'điểm hạn chế',economy:'nền kinh tế',education:'giáo dục',efficient:'hiệu quả',emphasis:'sự nhấn mạnh',encourage:'khuyến khích',enhance:'nâng cao',ensure:'đảm bảo',environment:'môi trường',essential:'thiết yếu',establish:'thành lập',estimate:'ước tính',evidence:'bằng chứng',expand:'mở rộng',experience:'trải nghiệm',factor:'yếu tố',financial:'thuộc về tài chính',friendship:'tình bạn',fundamental:'cơ bản',generation:'thế hệ',global:'toàn cầu',government:'chính phủ',grateful:'biết ơn',improve:'cải thiện',individual:'cá nhân',inequality:'bất bình đẳng',influence:'ảnh hưởng',infrastructure:'cơ sở hạ tầng',institution:'tổ chức, cơ quan',interpret:'diễn giải',investigate:'điều tra',issue:'vấn đề',knowledge:'kiến thức',literacy:'khả năng đọc viết',loan:'khoản vay',maintain:'duy trì',major:'chính, chủ yếu',memorable:'đáng nhớ',method:'phương pháp',migration:'sự di cư',motivation:'động lực',nevertheless:'tuy nhiên',novel:'tiểu thuyết',objective:'mục tiêu',obtain:'đạt được, thu được',occasionally:'thỉnh thoảng',opinion:'ý kiến',opportunity:'cơ hội',participate:'tham gia',particular:'cụ thể, đặc biệt',peaceful:'yên bình',perspective:'góc nhìn',policy:'chính sách',pollution:'ô nhiễm',potential:'tiềm năng',pressure:'áp lực',previous:'trước đó',priority:'sự ưu tiên',productivity:'năng suất',profound:'sâu sắc',promote:'thúc đẩy, quảng bá',provide:'cung cấp',publish:'xuất bản',quarter:'khu phố',realistic:'thực tế',reduce:'giảm',region:'khu vực',regulate:'điều chỉnh, quản lý',relevant:'liên quan',reliable:'đáng tin cậy',require:'đòi hỏi',research:'nghiên cứu',resource:'nguồn lực',responsible:'có trách nhiệm',restrict:'hạn chế',retain:'giữ lại',rural:'nông thôn',scholarship:'học bổng',significant:'đáng kể',society:'xã hội',solution:'giải pháp',stable:'ổn định',strategy:'chiến lược',stressful:'căng thẳng',structure:'cấu trúc',substantial:'đáng kể, lớn',sufficient:'đủ',survive:'sống sót',sustainable:'bền vững',talented:'có tài năng',technology:'công nghệ',tendency:'xu hướng',theory:'lý thuyết',tradition:'truyền thống',transport:'giao thông vận tải',unemployment:'thất nghiệp',unique:'độc đáo',urban:'đô thị',various:'đa dạng',vital:'sống còn',volunteer:'tình nguyện viên',welfare:'phúc lợi',workforce:'lực lượng lao động'},
+PHR={
+ 'in my opinion':'theo ý kiến của tôi','as well as':'cũng như','rush hour':'giờ cao điểm','quality time':'thời gian chất lượng bên nhau','for example':'ví dụ','on the other hand':'mặt khác','in addition':'ngoài ra','as a result':'kết quả là','take part in':'tham gia','play a role':'đóng vai trò','play an important role':'đóng vai trò quan trọng','make a decision':'đưa ra quyết định','take into account':'xem xét, tính đến','come up with':'nghĩ ra','look forward to':'mong chờ','deal with':'giải quyết, đối phó với','pay attention to':'chú ý đến','a great deal of':'rất nhiều','a wide range of':'nhiều loại','in the long run':'về lâu dài','at the same time':'đồng thời','keep fit':'giữ dáng, khỏe mạnh','long walks':'những cuộc đi bộ dài','street food':'đồ ăn đường phố','old quarter':'khu phố cổ','friendly atmosphere':'bầu không khí thân thiện','heavy traffic':'giao thông đông đúc','financial pressure':'áp lực tài chính','low interest loans':'khoản vay lãi suất thấp','realistic solution':'giải pháp thực tế','benefit society':'mang lại lợi ích cho xã hội','local seafood':'hải sản địa phương','closest friends':'những người bạn thân nhất','truly grateful':'thực sự biết ơn','quality of life':'chất lượng cuộc sống','fall in love with':'phải lòng','get along with':'hòa hợp với','take place':'diễn ra','carry out':'thực hiện','point out':'chỉ ra','bring up':'nuôi dưỡng; đề cập','give up':'từ bỏ','find out':'tìm ra','set up':'thành lập','turn out':'hóa ra','end up':'cuối cùng thì','grow up':'lớn lên','figure out':'tìm ra, hiểu ra','cut down on':'cắt giảm','make sure':'đảm bảo','have an impact on':'có tác động đến','in terms of':'xét về','due to':'do, bởi vì','according to':'theo như','travel by bus':'đi bằng xe buýt','go for a walk':'đi dạo','keep up with':'theo kịp','to be honest':'thành thật mà nói','at the end of the day':'cuối cùng thì','on the whole':'nhìn chung','a lot of':'nhiều','spend time':'dành thời gian','stressful day':'một ngày căng thẳng','busy city':'thành phố nhộn nhịp','long history':'lịch sử lâu đời','quiet lakes':'những hồ nước yên tĩnh','talented students':'những học sinh tài năng','fair system':'hệ thống công bằng','university education':'giáo dục đại học'},
+COMMON=new Set('something everything everyone everybody anything anyone sometimes yesterday tomorrow together different beautiful interesting favourite favorite birthday weekend afternoon evening morning understand remember restaurant wonderful following another through between because without usually probably actually definitely children'.split(' ')),
+IRR={took:'take',taken:'take',went:'go',gone:'go',came:'come',got:'get',gave:'give',made:'make',kept:'keep',held:'hold',brought:'bring',found:'find',grew:'grow',ran:'run'},
+stem=w=>{w=IRR[w]||w.replace(/ied$|ies$/,'y');return w.length>3?w.replace(/(ing|ed|es|s|e)$/,''):w},
+PART=new Set('up out off over down away back through into along forward around on'.split(' ')),
+PVS=new Set('look come go get take make set turn bring carry give put find work point pick break run keep hold cut check figure end grow stand deal cope rely depend wake sit show call move fill join try throw drop fall speak pass catch hand'.split(' ').map(stem)),
+SUF=/(tion|sion|ment|ity|ive|ous|ize|ical|ance|ence|able|ible|ology|ship)s?$/,
+PHS={},lw=w=>w.toLowerCase().replace(/[’']/g,''),
+syl=w=>{w=w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/,'').replace(/^y/,'');const m=w.match(/[aeiouy]{1,2}/g);return m?m.length:1},
+dl=l=>{const b=l.replace(/(ing|ed|es|s|d|ly)$/,'');return DICT[l]||DICT[b]||DICT[b+'e']},
+tip=w=>{const n=syl(lw(w));return n+' syllable'+(n>1?'s':'')},
+pbody=$('pbody');
+for(const k in PHR)PHS[k.split(' ').map(t=>stem(norm(t))).join(' ')]=k;
+let hov=false,hovT=0,VC={},IC={};
+try{VC=JSON.parse(ls('ielts-vi')||'{}');IC=JSON.parse(ls('ielts-ipa')||'{}')}catch(e){}
+const saveC=(k,o)=>{const ks=Object.keys(o);if(ks.length>800)ks.slice(0,100).forEach(x=>delete o[x]);ls(k,JSON.stringify(o))},
+Qm=new Map(),jobs=[];let act=0;
+function pump(){while(act<3&&jobs.length){act++;jobs.shift()().then(()=>{act--;pump()})}}
+const lim=fn=>new Promise(r=>{jobs.push(()=>fn().then(r,()=>r(null)));pump()});
+const ft=u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);return fetch(u,{signal:c.signal}).finally(()=>clearTimeout(t))};
+async function fetchVi(t){
+ const u=encodeURIComponent(t);
+ try{const r=await ft('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&q='+u);if(r.ok){const j=await r.json(),v=(j[0]||[]).map(x=>x[0]).join('').trim();if(v)return v}}catch(e){}
+ try{const r=await ft('https://api.mymemory.translated.net/get?q='+u+'&langpair=en|vi');if(r.ok){const j=await r.json(),v=j.responseData&&j.responseData.translatedText;if(v&&!/MYMEMORY WARNING|INVALID/i.test(v))return v}}catch(e){}
+ return null}
+const FAILT=new Map();
+function viGet(term,key){
+ const k=(key||term).toLowerCase(),loc=PHR[k]||dl(lw(k));
+ if(loc)return Promise.resolve(loc);
+ if(VC[k])return Promise.resolve(VC[k]);
+ if((FAILT.get(k)||0)>Date.now())return Promise.resolve(null);
+ let p=Qm.get(k);if(p)return p;
+ p=lim(()=>fetchVi(term.toLowerCase())).then(v=>{Qm.delete(k);if(v){VC[k]=v;saveC('ielts-vi',VC)}else FAILT.set(k,Date.now()+60000);return v});
+ Qm.set(k,p);return p}
+function ipaGet(w){
+ const k=lw(w);if(IC[k]!==undefined)return Promise.resolve(IC[k]);
+ return lim(()=>ft('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(k)).then(r=>r.ok?r.json():[]).then(j=>{const e=j[0]||{},t=e.phonetic||((e.phonetics||[]).find(p=>p.text)||{}).text||'';IC[k]=t;saveC('ielts-ipa',IC);return t}))}
+const vn=v=>{
+ if(!v)return v;v=v.trim();const w=v.split(/\s+/);
+ if(/^\p{Lu}{2,}[^\p{L}]*$/u.test(w[0])||(w.length>1&&w.every(x=>/^\p{Lu}/u.test(x))))return v;
+ return v.charAt(0).toLowerCase()+v.slice(1)};
+function fillTr(root){
+ root.querySelectorAll('[data-v]').forEach(el=>viGet(el.dataset.v,el.dataset.k).then(v=>{if(el.isConnected)el.textContent=v?vn(v):'Translation unavailable offline'}));
+ root.querySelectorAll('[data-p]').forEach(el=>ipaGet(el.dataset.p).then(t=>{if(el.isConnected)el.textContent=t||tip(el.dataset.p)}))}
+/* Detection: key phrases (dictionary + phrasal-verb pattern) and hard words (dictionary, length, syllables + academic suffixes) */
+function detect(){
+ const st=tn.map(stem);phr=[];
+ words.forEach(w=>{w.h=false;w.k=undefined});
+ for(let i=0;i<words.length;i++){
+  let hit=null;
+  for(let L=4;L>=2&&!hit;L--){
+   if(i+L>words.length||words[i+L-1].sent!==words[i].sent)continue;
+   const key=PHS[st.slice(i,i+L).join(' ')];
+   if(key)hit={L,key};else if(L===2&&PVS.has(st[i])&&PART.has(tn[i+1]))hit={L,key:null}}
+  if(hit){
+   const id=phr.length;phr.push({i0:i,text:words.slice(i,i+hit.L).map(w=>w.raw).join(' '),key:hit.key});
+   for(let j=i;j<i+hit.L;j++)words[j].k=id;i+=hit.L-1}}
+ words.forEach(w=>{
+  const l=lw(w.raw),e=w.el;
+  w.h=!w.cap&&!COMMON.has(l)&&(dl(l)!==undefined||l.length>=9||(l.length>=7&&syl(l)>=3&&SUF.test(l)));
+  e.toggleAttribute('data-h',w.h);
+  if(w.k!==undefined)e.setAttribute('data-k',w.k);else e.removeAttribute('data-k')})}
+function prefetch(){
+ const s=new Set();
+ words.forEach((w,i)=>{if(w.h&&!s.has(tn[i])){s.add(tn[i]);viGet(w.raw)}});
+ phr.forEach(p=>viGet(p.text,p.key))}
+const flagged=el=>el.matches('.y,.r,.u')||(document.body.classList.contains('trv')&&(el.hasAttribute('data-h')||el.hasAttribute('data-k')));
+/* Smart Vocabulary & Phrases = vocabulary study (hard words + key phrases). Pronunciation issues live in Words to Practice;
+   hard words that were also mispronounced stay here, tagged with their pronunciation status and listed first. */
+let sflt='all';
+function renderSV(){
+ if(!document.body.classList.contains('trv'))return;
+ const f=document.createDocumentFragment();let d=0;
+ const bm=new Map(rvL.map(w=>[tn[+w.el.dataset.i],w])),
+ row=(t,i,k,ipa,w)=>{
+  const li=document.createElement('li');li.dataset.i=i;li.style.setProperty('--d',Math.min(d++,12)*30+'ms');
+  li.innerHTML='<b>'+t+'</b>'+(w?'<span class="bd '+w.st+'">'+(w.st==='y'?'Close':w.rec?'Heard differently':'Skipped')+'</span>':'')+'<span class="vi"><span data-v="'+t+'"'+(k?' data-k="'+k+'"':'')+'>Translating…</span>'+(ipa?' <em data-p="'+t+'"></em>':'')+'</span><button class="sq" data-w="'+t+'" aria-label="Listen" title="Listen">'+SPK+'</button>';return li},
+ add=(title,a)=>{if(!a.length)return;const g=document.createElement('li');g.className='gh';g.textContent=title;f.append(g);a.forEach(x=>f.append(row(x.t,x.i,x.k,x.p,x.w)))},
+ seen=new Set(),hl=[],ph=[],ps=new Set();
+ words.forEach((w,i)=>{if(w.h&&!seen.has(tn[i])){seen.add(tn[i]);hl.push({t:w.raw,i,p:1,w:bm.get(tn[i])})}});
+ hl.sort((a,b)=>!!b.w-!!a.w);
+ phr.forEach(p=>{const k=p.text.toLowerCase();if(!ps.has(k)){ps.add(k);ph.push({t:p.text,i:p.i0,k:p.key})}});
+ const H=hl.slice(0,14),P=ph.slice(0,10),cnt={all:H.length+P.length,h:H.length,p:P.length},nm={all:'All',h:'Hard words',p:'Phrases'};
+ [...$('sf').children].forEach(b=>{b.setAttribute('aria-pressed',b.dataset.f===sflt);b.textContent=nm[b.dataset.f]+' ('+cnt[b.dataset.f]+')'});
+ if(sflt==='all'||sflt==='h')add('Hard words',H);
+ if(sflt==='all'||sflt==='p')add('Key phrases',P);
+ if(!f.childNodes.length){const li=document.createElement('li');li.className='gh';li.textContent='Nothing detected here.';f.append(li)}
+ $('svl').replaceChildren(f);fillTr($('svl'))}
+$('sf').onclick=e=>{const b=e.target.closest('button');if(b){sflt=b.dataset.f;renderSV()}};
+$('tr').onchange=()=>{
+ const on=$('tr').checked;document.body.classList.toggle('trv',on);ls('ielts-tr',on?'1':'0');closePop();
+ if(on)prefetch();
+ if(!rv.hidden){showRv();renderSV()}};
+$('pbody').onclick=e=>{const b=e.target.closest('button[data-t]');if(b)say(b.dataset.t,.9)};
+pass.addEventListener('mouseover',e=>{
+ const el=e.target.closest('.w');
+ if(!el||recOn||!document.body.classList.contains('trv')||!flagged(el)||!matchMedia('(hover:hover)').matches)return;
+ clearTimeout(hovT);hovT=setTimeout(()=>{hov=true;openPop(+el.dataset.i)},150)});
+pass.addEventListener('mouseout',()=>{clearTimeout(hovT);if(hov)hovT=setTimeout(closePop,320)});
+pop.addEventListener('mouseenter',()=>clearTimeout(hovT));
+pop.addEventListener('mouseleave',()=>{if(hov){clearTimeout(hovT);hovT=setTimeout(closePop,200)}});
+
+/* Words to practise */
+function review(){
+ const m=new Map();
+ words.forEach((w,i)=>{if(w.st!=='r'&&w.st!=='y')return;const o=m.get(tn[i]);if(!o||(o.st==='y'&&w.st==='r'))m.set(tn[i],w)});
+ rvL=[...m.values()].sort((a,b)=>(b.st==='r')-(a.st==='r'));flt='all';
+ const c=k=>rvL.filter(w=>w.st===k).length,b=$('rf').children;
+ b[0].textContent='All ('+rvL.length+')';b[1].textContent='Red ('+c('r')+')';b[2].textContent='Yellow ('+c('y')+')';
+ sflt='all';showRv();renderSV();show(rv);document.body.classList.add('ev');
+ if(SM()==='smooth')pass.animate([{opacity:.5,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'})}
+function showRv(){
+ const f=document.createDocumentFragment(),L=rvL.filter(w=>flt==='all'||w.st===flt),tr=document.body.classList.contains('trv');
+ [...$('rf').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===flt));
+ if(!L.length){const li=document.createElement('li');li.className='hd';li.textContent=rvL.length?'No words in this filter.':'Every word was accurate. Nice work!';f.append(li)}
+ L.forEach((w,x)=>{
+  const li=document.createElement('li');li.dataset.i=w.el.dataset.i;li.style.setProperty('--d',Math.min(x,12)*30+'ms');
+  li.innerHTML='<b>'+w.raw+'</b><span class="bd '+w.st+'">'+(w.st==='y'?'Close':w.rec?'Heard differently':'Skipped')+'</span>'+(tr&&w.h?'<span class="bd hw">Hard</span>':'')+'<span class="hd">'+(w.rec?'Heard: “'+w.rec+'”':'Not heard')+'</span>'+(tr?'<span class="hd vi"><span data-v="'+w.raw+'">Translating…</span> <em data-p="'+w.raw+'"></em></span>':'')+'<button class="sq" data-w="'+w.raw+'" aria-label="Hear '+w.raw+'" title="Hear word">'+SPK+'</button>';
+  f.append(li)});
+ $('rl').replaceChildren(f);if(tr)fillTr($('rl'))}
+$('rf').onclick=e=>{const b=e.target.closest('button');if(b){flt=b.dataset.f;showRv()}};
+$('rl').onclick=$('svl').onclick=e=>{
+ const b=e.target.closest('button'),li=e.target.closest('li[data-i]');
+ if(b)say(b.dataset.w,.9);
+ else if(li){const el=words[+li.dataset.i].el;el.scrollIntoView({block:'center',behavior:SM()});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}};
+
+/* Full-passage model reading: sentence by sentence; word highlight where the voice reports boundaries */
+const keep=(el,now)=>{const b=el.getBoundingClientRect();if(b.bottom>innerHeight-170||b.top<60)el.scrollIntoView({block:'center',behavior:now?'auto':SM()})};
+function clr(){
+ if(cw)cw.classList.remove('cur');cw=null;
+ if(cs)for(let i=cs.from;i<=cs.to;i++)words[i].el.classList.remove('sn');
+ cs=null;pass.classList.remove('pl')}
+const NOTE='Full passage — practise pacing, rhythm & fluency';
+function setPl(){
+ const on=!!pl,pz=on&&pl.paused;
+ $('mp').disabled=!TTS||!!rec||(on&&!pz);$('mz').disabled=!on||pz;$('mx').disabled=!on;
+ $('mb').disabled=$('mf').disabled=!!rec||!(on||aurl);
+ $('mb').title=on?'Previous clause':'Back 5 seconds';$('mf').title=on?'Next clause':'Forward 5 seconds';
+ $('mp').setAttribute('aria-label',pz?'Resume full passage':'Play full passage');$('mn').classList.toggle('pz',pz);$('mp').classList.toggle('on',on&&!pz);
+ $('mn').textContent=pz?'Paused — press the speaker to resume':NOTE}
+function stopPl(){if(!pl)return;halt();pl=null;clr();setPl()}
+/* Clause-level playback: split at . , ; ? ! with short natural pauses */
+const BASE=()=>STY[sty].rate,PZ={',':200,';':300};
+function clauses(){
+ const out=[],re=/[.,;?!]+(?=\s|$)/g;let s=0,m;
+ while((m=re.exec(txt))){out.push({s,e:re.lastIndex,p:m[0][0]});s=re.lastIndex}
+ if(s<txt.length)out.push({s,e:txt.length,p:'.'});
+ return out}
+function speakAt(k){
+ const g=gs[k];if(!g){stopPl();return}
+ const id=pl.id,mul=+$('spd').value,t1=performance.now(),u=mk(txt.slice(g.s,g.e),BASE()*mul);
+ pl.k=k;clr();cs=g;
+ for(let i=g.from;i<=g.to;i++)words[i].el.classList.add('sn');
+ pass.classList.add('pl');keep(words[g.from].el);
+ u.onboundary=e=>{
+  if(!pl||pl.id!==id||(e.name&&e.name!=='word'))return;
+  const p=g.s+e.charIndex;let i=g.from;while(i<g.to&&words[i+1].off<=p)i++;
+  const el=words[i].el;if(el!==cw){if(cw)cw.classList.remove('cur');cw=el;el.classList.add('cur')}};
+ u.onend=()=>{
+  if(!pl||pl.id!==id)return;
+  const d=shadow?performance.now()-t1+400:(PZ[g.p]||480)*STY[sty].pause/mul;
+  pl.tm=setTimeout(()=>{if(pl&&pl.id===id)speakAt(k+1)},d)};
+ u.onerror=e=>{if(pl&&pl.id===id&&e.error!=='canceled'&&e.error!=='interrupted')stopPl()};
+ speechSynthesis.speak(u)}
+function play(){
+ if(!TTS||rec)return;
+ if(pl){if(pl.paused){pl.paused=false;speakAt(pl.k);setPl()}return}
+ if(rd.hidden){
+  if(!(ta.value.match(WRE)||[]).length){note('Add or paste an English passage first.');return}
+  build();ed.hidden=true;rd.hidden=false;hide(sum,0);hideRv()}
+ note('');halt();aud.pause();
+ gs=[];let wi=0;
+ for(const c of clauses()){
+  let from=-1,to=-1;
+  while(wi<words.length&&words[wi].off<c.e){if(from<0)from=wi;to=wi;wi++}
+  if(from>=0)gs.push({s:c.s,e:c.e,p:c.p,from,to})}
+ if(!gs.length)return;
+ pl={id:1,k:0,paused:false,tm:0};speakAt(0);setUI()}
+function pause(){if(!pl||pl.paused)return;pl.paused=true;pl.id++;halt();setPl()}
+/* Back / Forward: step clauses during TTS playback, or +/-5s in loaded reference audio */
+function seek(d){
+ if(rec)return;
+ if(pl){
+  const k=pl.k+d;
+  if(k>=gs.length){stopPl();return}
+  halt();const id=++pl.id;pl.paused=false;setPl();
+  pl.tm=setTimeout(()=>{if(pl&&pl.id===id)speakAt(Math.max(0,k))},60)}
+ else if(aurl&&isFinite(aud.duration))aud.currentTime=Math.max(0,Math.min(aud.duration,aud.currentTime+d*5))}
+$('mp').onclick=play;$('mz').onclick=pause;$('mx').onclick=stopPl;
+$('mb').onclick=()=>seek(-1);$('mf').onclick=()=>seek(1);
+$('spd').onchange=()=>{aud.playbackRate=+$('spd').value};
+$('msh').onclick=()=>{shadow=!shadow;$('msh').setAttribute('aria-pressed',shadow)};
+$('foc').onclick=()=>{const on=document.body.classList.toggle('focus');$('foc').setAttribute('aria-pressed',on)};
+pass.addEventListener('click',e=>{const el=e.target.closest('.w');if(el&&!recOn&&flagged(el)){hov=false;openPop(+el.dataset.i)}});
+document.addEventListener('click',e=>{const w=e.target.closest('.w');if(!pop.hidden&&!pop.contains(e.target)&&!(w&&flagged(w)))closePop()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+addEventListener('resize',closePop);
+$('px').onclick=closePop;
+$('ps').onclick=()=>{const s=cur>=0&&sents[words[cur].sent];if(s)say(s[1].trim(),BASE()*$('spd').value)};
+addEventListener('pagehide',()=>{clearInterval(timer);if(SRI){try{SRI.abort()}catch(e){}}dropMic();if(TTS)speechSynthesis.cancel()});
+
+if(!SR)note('Speech recognition is not supported in this browser. Use Chrome, Edge or Safari to record. You can still edit text and use the speaker buttons (text-to-speech).');
+try{['ielts-xi','ielts-tts','ielts-audio-url'].forEach(k=>localStorage.removeItem(k))}catch(e){}
+vname=ls('ielts-voice')||'';if(TTS)speechSynthesis.onvoiceschanged=fillVoices;buildSty();
+document.querySelectorAll('[data-spk]').forEach(b=>{b.innerHTML=SPK});renderTags();
+$('tr').checked=ls('ielts-tr')!=='0';document.body.classList.toggle('trv',$('tr').checked);
+ta.value=ls('ielts-text')||SAMPLES[0];build();ed.hidden=true;rd.hidden=false;
+upStat();mark(SAMPLES.indexOf(ta.value));setUI();
+})();
+</script>
+</body>
+</html>
