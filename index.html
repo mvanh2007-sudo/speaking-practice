@@ -194,6 +194,7 @@ body.focus .stage,body.focus.ev .stage{grid-template-columns:minmax(0,1fr);colum
 #go{flex:0 0 auto;min-width:160px;max-width:none}
 }
 @media(max-width:560px){[data-theme=light] .sheet{border-radius:12px;padding:14px}}
+#rnd,#rnd2{border-color:var(--ac);color:var(--ac)}
 </style>
 </head>
 <body>
@@ -225,7 +226,7 @@ body.focus .stage,body.focus.ev .stage{grid-template-columns:minmax(0,1fr);colum
 
 <section class="card" id="ed">
 <div class="row">
-<button id="paste">Paste</button><button id="clear">Clear</button><button id="save">Save as sample</button><span class="tags" id="tags" role="group" aria-label="Sample passages"></span>
+<button id="paste">Paste</button><button id="clear">Clear</button><button id="save">Save as sample</button><span class="tags" id="tags" role="group" aria-label="Sample passages"></span><button id="rnd" class="chip" title="Load a passage you have not seen yet">Random Passage</button>
 <span class="stat" id="stat">0 words · ~0:00 read</span>
 </div>
 <textarea id="ta" placeholder="Paste or type an English passage to read aloud…" spellcheck="false"></textarea>
@@ -233,7 +234,7 @@ body.focus .stage,body.focus.ev .stage{grid-template-columns:minmax(0,1fr);colum
 
 <div class="stage" id="stage">
 <section class="card" id="rd" hidden>
-<div class="top"><button id="edit">Edit text</button><button id="msh" aria-pressed="false">Shadow Read</button><label class="sw" title="Vietnamese translation, hard words and key phrases"><input type="checkbox" id="tr"><i></i>Translate (VI)</label>
+<div class="top"><button id="edit">Edit text</button><button id="rnd2" class="chip" title="Load a passage you have not seen yet">Next Passage</button><button id="msh" aria-pressed="false">Shadow Read</button><label class="sw" title="Vietnamese translation, hard words and key phrases"><input type="checkbox" id="tr"><i></i>Translate (VI)</label>
 <div id="cad" class="cad" hidden><span class="kl">Cadence</span><div class="rng"><span class="ideal"></span><span class="fill" id="cd"></span></div><span id="cv" class="kl">0 WPM</span><span id="cs" class="bd y">Pause</span></div>
 <span class="stat">Tap a yellow or red word to practise it</span></div>
 <div id="pass"></div>
@@ -844,6 +845,67 @@ addEventListener('resize',closePop);
 $('px').onclick=closePop;
 $('ps').onclick=()=>{const s=cur>=0&&sents[words[cur].sent];if(s)say(s[1].trim(),BASE()*$('spd').value)};
 addEventListener('pagehide',()=>{clearInterval(timer);if(SRI){try{SRI.abort()}catch(e){}}dropMic();if(TTS)speechSynthesis.cancel()});
+
+// === RANDOM NON-REPEATING PASSAGES ===
+// Self-contained: passage bank, seen-history and picker. It only touches #ta (via upStat/mark), the reader (via reset/build)
+// and #warn (via note). Every step is guarded, so a bad entry or unavailable localStorage cannot affect recognition, TTS or scoring.
+// To add a passage, append {id:'unique-id',topic:'Part N · Topic',text:"..."} to DAILY_PROMPTS (ids must stay unique).
+const DAILY_PROMPTS=[
+ {id:'p1-hometown',topic:'Part 1 · Hometown',text:"I grew up in a small coastal town in central Vietnam, and I still visit every summer. The best thing about it is the relaxed pace of life; everyone knows each other, and the seafood is incredibly fresh. However, there aren't many job opportunities for young people, so many of my friends have moved to bigger cities. I'd love to go back one day and open a small cafe near the beach."},
+ {id:'p1-routine',topic:'Part 1 · Daily routine',text:"On weekdays I usually wake up at around six thirty, have a quick breakfast, and take the bus to work. My mornings are the busiest part of the day, so I try to plan my tasks carefully. In the evening I like to cook dinner and unwind by watching a documentary. At the weekend, I prefer a slower routine, with a long walk and some time with my family."},
+ {id:'p1-free-time',topic:'Part 1 · Free time',text:"In my spare time I enjoy cycling along the river and taking photographs of the city. It helps me clear my head after a long week, and I've met some wonderful people through a local photography club. I'd like to learn how to edit videos as well, because I think it's a creative skill that could be useful in my future career."},
+ {id:'p1-food',topic:'Part 1 · Food and cooking',text:"I love cooking, especially traditional dishes that remind me of my grandmother's kitchen. I usually prepare meals at the weekend, when I have more time to shop for fresh ingredients at the local market. On busy weekdays I tend to eat something simple, like noodle soup or a salad. I believe that sharing a home-cooked meal is one of the best ways to bring people together."},
+ {id:'p1-weather',topic:'Part 1 · Weather and seasons',text:"My favourite season is autumn, when the weather is cool and the air feels fresh. The streets are quieter, and the trees along the lake turn a beautiful golden colour. I find it much easier to concentrate on my studies in this season. By contrast, I don't enjoy the humid summer months, because it's difficult to stay comfortable and productive in the heat."},
+ {id:'p1-transport',topic:'Part 1 · Transport and commuting',text:"I usually travel to work by bus, which takes about forty minutes. It isn't the fastest option, but it's cheap and I can read or listen to podcasts on the way. During rush hour the roads are extremely crowded, so I leave home early to avoid the worst of the traffic. I think the city should invest in a better metro system to reduce congestion and pollution."},
+ {id:'p1-home',topic:'Part 1 · Home and accommodation',text:"I live in a modern apartment on the fifth floor, with my parents and younger brother. What I like most is the bright living room, which has a large window overlooking the park. It's a quiet neighbourhood, and there's a small supermarket nearby, so everything is very convenient. If I could change one thing, I would add a balcony where I could grow some herbs and flowers."},
+ {id:'p1-friends',topic:'Part 1 · Friends and socialising',text:"I'm lucky to have a close group of friends from university, and we try to meet up at least once a month. We usually have dinner together and catch up on each other's lives. Even when we're busy, we stay in touch through messages and video calls. In my opinion, good friends support you through difficult times and celebrate your successes with you."},
+ {id:'p2-trip',topic:'Part 2 · A memorable trip',text:"I'd like to describe a hiking trip to Sapa that I took two years ago with my cousins. We spent three days walking through rice terraces and staying with a local family. The scenery was breathtaking, and the people were incredibly welcoming. What I remember most is the evening we cooked dinner together over an open fire. It taught me to appreciate simple pleasures and slow down."},
+ {id:'p2-person',topic:'Part 2 · A person who influenced you',text:"The person who has influenced me most is my high school literature teacher, Mrs Lan. She was patient, well-read, and always encouraged us to think for ourselves. When I was struggling with confidence, she gave me extra feedback and recommended books that changed the way I see the world. Thanks to her, I developed a real passion for writing, and I still send her a message every New Year."},
+ {id:'p2-documentary',topic:'Part 2 · A film or book you enjoyed',text:"I'd like to talk about a documentary I watched recently about life under the ocean. It was filmed over several years, and the images were absolutely stunning. The film explained how pollution is damaging coral reefs, and it made me think carefully about my own habits. Since watching it, I've stopped using single-use plastic bags, and I've encouraged my family to do the same."},
+ {id:'p2-skill',topic:'Part 2 · A skill you learned',text:"One useful skill I learned recently is how to swim properly. I had always been afraid of deep water, so I signed up for lessons at a local pool. At first I felt nervous and made very little progress, but my instructor was supportive and broke each stroke into small steps. After two months I could swim a full length without stopping, and that achievement boosted my confidence enormously."},
+ {id:'p2-gift',topic:'Part 2 · A gift you received',text:"A gift I will never forget is a handmade notebook that my sister gave me when I started university. She had decorated the cover with tiny drawings of places we had visited together. I use it to write down my goals and ideas, and every time I open it, I feel encouraged. It wasn't expensive, but the thought and effort behind it made it priceless."},
+ {id:'p2-relax',topic:'Part 2 · A place where you relax',text:"My favourite place to relax is a small park near my house, with a pond and lots of old trees. I go there on Sunday mornings to read, listen to music, or simply watch people exercise. The air is fresh, and the atmosphere is calm even though the city is only a few minutes away. Spending time there helps me recover from stress and feel ready for the week."},
+ {id:'p2-helping',topic:'Part 2 · A time you helped someone',text:"I remember helping a stranger who had lost her way near the train station. She was carrying heavy bags and looked quite anxious, so I offered to walk her to the correct platform. We chatted on the way, and it turned out she was visiting the city for the first time. She thanked me warmly, and I felt happy that such a small gesture had made her day easier."},
+ {id:'p3-tech-education',topic:'Part 3 · Technology in education',text:"In my opinion, technology has transformed education in many positive ways. Students can access lectures from top universities, collaborate online, and learn at their own pace. However, there is a risk that they become too dependent on screens and lose the ability to concentrate for long periods. Therefore, schools should combine digital tools with traditional teaching methods to achieve a healthy balance."},
+ {id:'p3-remote-work',topic:'Part 3 · Remote work',text:"Remote work has become far more common, and I believe it has both advantages and drawbacks. On the one hand, employees save time on commuting and enjoy greater flexibility. On the other hand, they may feel isolated and find it difficult to separate work from personal life. Companies that offer a hybrid model, with a few days in the office, often get the best of both worlds."},
+ {id:'p3-environment',topic:'Part 3 · Environmental responsibility',text:"Protecting the environment is a shared responsibility, but I think governments must take the lead. Individuals can recycle and use public transport, yet real change requires strong regulations on industry and investment in renewable energy. At the same time, education plays a vital role, because children who learn to respect nature are likely to become responsible adults who make sustainable choices."},
+ {id:'p3-tourism',topic:'Part 3 · Tourism and local communities',text:"Tourism can bring significant benefits to a region, including jobs, investment, and cultural exchange. Nevertheless, it can also damage the environment and push up living costs for local residents. To address these issues, authorities should limit the number of visitors in sensitive areas and encourage travellers to support small, locally owned businesses rather than large international chains."},
+ {id:'p3-social-media',topic:'Part 3 · Social media and relationships',text:"Social media makes it easy to keep in touch with friends and family who live far away. Yet I believe it can weaken real relationships if people spend more time scrolling than talking face to face. Moreover, constant comparison with other people's carefully edited lives may harm young people's self-esteem. It is important to use these platforms mindfully and set sensible limits."},
+ {id:'p3-health',topic:'Part 3 · Healthy lifestyles',text:"Many people today lead sedentary lives because of long office hours and heavy use of smartphones. I think the government should promote healthy lifestyles by building more parks and cycle lanes, and by making fresh food more affordable. Employers can also help by encouraging regular breaks and offering gym memberships, since a healthier workforce is usually more productive and creative."},
+ {id:'p3-languages',topic:'Part 3 · Learning languages',text:"Learning a foreign language opens up opportunities in education, work, and travel. Although apps and online courses are convenient, I believe that speaking regularly with native speakers is the most effective way to improve fluency. Mistakes are a natural part of the process, so learners shouldn't be afraid to try. Consistent daily practice, even for fifteen minutes, produces remarkable results over time."}
+];
+const SEEN_KEY='ielts-seen-prompts';
+/* Validated copy of the bank: malformed or duplicate entries are skipped instead of breaking the picker. */
+const BANK=(()=>{
+ const ids=new Set();
+ return (Array.isArray(DAILY_PROMPTS)?DAILY_PROMPTS:[]).filter(p=>p&&typeof p.id==='string'&&typeof p.text==='string'&&(p.text.match(/\S+/g)||[]).length>=5&&!ids.has(p.id)&&ids.add(p.id))})();
+/* Seen history: memory is the source of truth (works even if localStorage is blocked); storage is best effort. */
+let seen=[];
+try{const a=JSON.parse(ls(SEEN_KEY)||'[]');if(Array.isArray(a))seen=[...new Set(a)].filter(id=>BANK.some(p=>p.id===id))}catch(e){seen=[]}
+const saveSeen=()=>{try{ls(SEEN_KEY,JSON.stringify(seen))}catch(e){}};
+/* Picks a passage that has not been shown yet. When every passage has been used the history resets cleanly
+   (and the passage just shown is excluded so the new cycle never starts with an immediate repeat). */
+function pickPassage(){
+ if(!BANK.length)return null;
+ let fresh=BANK.filter(p=>!seen.includes(p.id)),cycled=false;
+ if(!fresh.length){
+  const last=seen[seen.length-1];seen=[];cycled=true;
+  fresh=BANK.length>1?BANK.filter(p=>p.id!==last):BANK.slice()}
+ const p=fresh[Math.floor(Math.random()*fresh.length)];
+ seen.push(p.id);saveSeen();
+ return{p,cycled}}
+function randomPassage(){
+ const r=pickPassage();
+ if(!r){note('No passages are available right now.');return}
+ ta.value=r.p.text;ta.scrollTop=0;upStat();mark(-1);
+ if(!rd.hidden){reset();build()}                 /* reader view: fresh session on the new text, ready to read */
+ note(r.cycled?'All '+BANK.length+' passages have been used. Starting a new cycle.':'')}
+[$('rnd'),$('rnd2')].forEach(b=>{
+ if(!b)return;
+ if(!BANK.length){b.hidden=true;return}
+ b.title='Load a passage you have not seen yet ('+BANK.length+' in the bank)';
+ b.onclick=()=>{try{randomPassage()}catch(e){note('Could not load a new passage. Please try again.')}}});
+// === END RANDOM NON-REPEATING PASSAGES ===
 
 if(!SR)note('Speech recognition is not supported in this browser. Use Chrome, Edge or Safari to record. You can still edit text and use the speaker buttons (text-to-speech).');
 try{['ielts-xi','ielts-tts','ielts-audio-url'].forEach(k=>localStorage.removeItem(k))}catch(e){}
